@@ -1,0 +1,7 @@
+**/.pbi/
+.env
+Source/data/*.sqlite
+Source/data/daily.csv
+Source/data/performance.csv
+Source/index.html
+__pycache__/

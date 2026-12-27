@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CityPulse | Sanjay Kumar Tummala · Data Analytics</title><meta name="description" content="Where do NYC transportation requests take longer to close? Explore 17,436 tickets using Python, SQL, Power BI and DAX.">
+<style>*{box-sizing:border-box}body{margin:0;background:#071220;color:#f5f8ff;font:16px/1.55 system-ui}a{color:#88ead5}header,footer,main{width:min(1130px,92%);margin:auto}header,footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:24px 0;border-bottom:1px solid #304058}header a{text-decoration:none}h1,h2,h3,p{margin:0}.cp-section{padding:64px 0;scroll-margin-top:76px}
+.cp-section h2{font-size:clamp(28px,4vw,39px);letter-spacing:-.04em;margin:0 0 24px}
+.cp-panel{display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:30px;padding:clamp(18px,3vw,36px);border:1px solid #314459;border-radius:22px;background:linear-gradient(120deg,#0a1529,#122a37);color:#f3f7ff}
+.cp-copy span{font-size:12px;color:#72ddce;letter-spacing:.14em;font-weight:700}
+.cp-copy h3{font-size:clamp(34px,4vw,46px);margin:6px 0 12px;color:white;letter-spacing:-.05em;line-height:1.2}
+.cp-copy p{font-size:16px;color:#c6d5e6;line-height:1.65}
+.cp-copy .cp-stack{color:#8de2d3;margin:18px 0;font-weight:600;font-size:14px}
+.cp-links,.cp-pages{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-weight:600;font-size:14px}
+.cp-links a,.cp-pages a{color:#e6efff;text-decoration:underline;text-underline-offset:4px}
+.cp-links a:first-child{padding:11px 15px;border-radius:10px;background:#88ead5;color:#092430;text-decoration:none}
+.cp-preview img{width:100%;height:auto;display:block;border-radius:10px}
+.cp-pages{justify-content:center;margin-top:14px;font-size:13px}
+.cp-panel a:hover{filter:brightness(1.15);text-decoration:underline}
+@media(max-width:860px){.cp-panel{grid-template-columns:1fr}.cp-section{padding:38px 0}.cp-links,.cp-pages{row-gap:16px}}
+
+.cp-section{padding:28px 0}.cp-section h2{color:#8de2d3;font-size:16px;letter-spacing:.03em;margin-bottom:12px}.cp-copy h1{font-size:clamp(42px,6vw,68px);letter-spacing:-.06em}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:16px;margin:16px 0 32px}.cards article{border-top:2px solid #337d80;padding:14px 0}.cards strong{font-size:28px;color:#89e4cf}.cards p,footer{color:#c5d4e2}footer{font-size:14px;border-top:1px solid #304058}small{color:#b3c6db}h2{letter-spacing:-.03em}</style></head><body>
+<header><strong>Sanjay Kumar Tummala</strong><a href="https://github.com/sanjaykumar2607/CityPulse">View source ↗</a></header><main><section id="analytics" class="cp-section" aria-labelledby="cp-title">
+  <div class="container">
+    <h2 id="cp-title">Data Analytics</h2>
+    <article class="cp-panel">
+      <div class="cp-copy">
+        <span>NYC 311 &nbsp; / &nbsp; OCTOBER 2025</span>
+        <h1>CityPulse</h1>
+        <p>Which transportation requests took longer to close? I analyzed 17,436 tickets and found that street lights accounted for 21% of requests but 46% of cases without a recorded closure within seven days.</p>
+        <p class="cp-stack">Python &nbsp;·&nbsp; SQL &nbsp;·&nbsp; Power BI &nbsp;·&nbsp; DAX</p>
+        <div class="cp-links">
+          <a href="./dashboard/">Explore dashboard →</a>
+          <a href="https://github.com/sanjaykumar2607/CityPulse">GitHub</a>
+          <a href="./CityPulse.zip" download>Power BI ↓</a>
+        </div>
+      </div>
+      <div class="cp-preview">
+        <a href="./1.png"><img src="./1.png" alt="CityPulse overview showing a 63.1% seven-day closure rate" width="1164" height="714" loading="lazy" /></a>
+        <div class="cp-pages"><a href="./2.png">Boroughs</a><a href="./3.png">Resolution time</a><a href="./4.png">Data quality</a></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<h2>What the closure records show</h2><div class="cards">
+<article><strong>63.1%</strong><h3>Closed within seven days</h3><p>11,001 of 17,436 requests met the benchmark. The rate rises to 65.2% when only valid intervals are counted.</p></article>
+<article><strong>876 of 949</strong><h3>Brooklyn street lights</h3><p>Only 73 cases had a recorded closure within a week. Check dispatch and closure logs before drawing conclusions about staffing.</p></article>
+<article><strong>560</strong><h3>Records needing review</h3><p>524 lacked a closing time and 36 closed before opening. These records are excluded from mean duration.</p></article></div>
+<small>Seven days is an analysis benchmark. A closed ticket does not confirm a completed repair. The four-page Power BI report is available in the download.</small></main>
+<footer><a href="https://data.cityofnewyork.us/d/erm2-nwe9">NYC Open Data · 311</a>October 2025 snapshot · Independent portfolio project</footer></body></html>
