@@ -16,24 +16,23 @@
 @media(max-width:860px){.cp-panel{grid-template-columns:1fr}.cp-section{padding:38px 0}.cp-links,.cp-pages{row-gap:16px}}
 
 .cp-section{padding:28px 0}.cp-section h2{color:#8de2d3;font-size:16px;letter-spacing:.03em;margin-bottom:12px}.cp-copy h1{font-size:clamp(42px,6vw,68px);letter-spacing:-.06em}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:16px;margin:16px 0 32px}.cards article{border-top:2px solid #337d80;padding:14px 0}.cards strong{font-size:28px;color:#89e4cf}.cards p,footer{color:#c5d4e2}footer{font-size:14px;border-top:1px solid #304058}small{color:#b3c6db}h2{letter-spacing:-.03em}</style></head><body>
-<header><strong>Sanjay Kumar Tummala</strong><a href="https://github.com/sanjaykumar2607/CityPulse">View source ↗</a></header><main><section id="analytics" class="cp-section" aria-labelledby="cp-title">
+<header><strong>Sanjay Kumar Tummala</strong><a href="#method">Analysis notes ↓</a></header><main><section id="analytics" class="cp-section" aria-labelledby="cp-title">
   <div class="container">
     <h2 id="cp-title">Data Analytics</h2>
     <article class="cp-panel">
       <div class="cp-copy">
         <span>NYC 311 &nbsp; / &nbsp; OCTOBER 2025</span>
         <h1>CityPulse</h1>
-        <p>Which transportation requests took longer to close? I analyzed 17,436 tickets and found that street lights accounted for 21% of requests but 46% of cases without a recorded closure within seven days.</p>
+        <p>Why look at street lights first? They made up 21% of the 17,436 transportation requests opened in October, yet accounted for 46% of cases without a recorded closure within a week.</p>
         <p class="cp-stack">Python &nbsp;·&nbsp; SQL &nbsp;·&nbsp; Power BI &nbsp;·&nbsp; DAX</p>
         <div class="cp-links">
           <a href="./dashboard/">Explore dashboard →</a>
-          <a href="https://github.com/sanjaykumar2607/CityPulse">GitHub</a>
-          <a href="./CityPulse.zip" download>Power BI ↓</a>
+          <button id="expand" type="button">View report</button>
         </div>
       </div>
       <div class="cp-preview">
-        <a href="./1.png"><img src="./1.png" alt="CityPulse overview showing a 63.1% seven-day closure rate" width="1164" height="714" loading="lazy" /></a>
-        <div class="cp-pages"><a href="./2.png">Boroughs</a><a href="./3.png">Resolution time</a><a href="./4.png">Data quality</a></div>
+        <button class="preview" aria-label="Enlarge Power BI preview"><img src="./1.png" alt="CityPulse overview showing a 63.1% seven-day closure rate" width="1164" height="714"></button>
+        <div class="cp-pages" aria-label="Power BI pages"></div>
       </div>
     </article>
   </div>
@@ -43,5 +42,30 @@
 <article><strong>63.1%</strong><h3>Closed within seven days</h3><p>11,001 of 17,436 requests met the benchmark. The rate rises to 65.2% when only valid intervals are counted.</p></article>
 <article><strong>876 of 949</strong><h3>Brooklyn street lights</h3><p>Only 73 cases had a recorded closure within a week. Check dispatch and closure logs before drawing conclusions about staffing.</p></article>
 <article><strong>560</strong><h3>Records needing review</h3><p>524 lacked a closing time and 36 closed before opening. These records are excluded from mean duration.</p></article></div>
-<small>Seven days is an analysis benchmark. A closed ticket does not confirm a completed repair. The four-page Power BI report is available in the download.</small></main>
-<footer><a href="https://data.cityofnewyork.us/d/erm2-nwe9">NYC Open Data · 311</a>October 2025 snapshot · Independent portfolio project</footer></body></html>
+<section id="method"><h2>How the counts were checked</h2>
+<details open><summary>01 &nbsp; Which requests count?</summary><p>Python checks each request ID and opening date. The sample includes NYC Department of Transportation tickets opened in October 2025, even if they closed in a later month.</p></details>
+<details><summary>02 &nbsp; What happened to the 6,435 remaining tickets?</summary><p>SQL separates 5,875 late closures from 524 missing timestamps and 36 reversed dates. Only valid intervals contribute to the average closure time.</p></details>
+<details><summary>03 &nbsp; How can I reproduce the Brooklyn result?</summary><p>In the dashboard, choose Brooklyn and Street Light Condition. The rate is 73 ÷ 949, or 7.7%. The Power BI measure divides the filtered totals, so busy days carry more weight than quiet ones.</p></details>
+<small>Seven days is an analysis benchmark. A closed ticket does not confirm a completed repair.</small></section></main>
+<footer><a href="https://data.cityofnewyork.us/d/erm2-nwe9">NYC Open Data · 311</a>October 2025 snapshot · Sanjay Kumar Tummala</footer>
+<dialog aria-label="Power BI report preview"><button id="close">Close ×</button><img alt=""><div class="cp-pages"></div></dialog>
+<style>
+button{cursor:pointer;font:inherit;background:transparent;border:1px solid #426073;border-radius:8px;padding:8px 10px;color:#d8e7fa}
+button:hover,button[aria-pressed=true]{color:#92f2dc;border-color:#88ead5;background:#153842}
+.preview{padding:0;width:100%;display:block;border:0;cursor:zoom-in}.cp-pages{gap:5px}.cp-pages button{padding:6px 8px}
+dialog{width:min(1240px,96vw);background:#0a1928;border:1px solid #476275;border-radius:16px;text-align:right}dialog::backdrop{background:#010815ed}dialog img{display:block;width:100%;max-height:72vh;object-fit:contain;margin-top:10px}
+#method{padding-bottom:36px}details{border-bottom:1px solid #304058;padding:15px 0}summary{cursor:pointer;color:#91e8d7;font-weight:600}details p{max-width:78ch;padding:10px 0;color:#cfdef2}small{display:block;margin-top:16px}
+</style>
+<script>
+const modal=document.querySelector('dialog'),titles=['Overview','Boroughs','Resolution time','Data quality'];
+function selectPage(i){
+ document.querySelectorAll('.preview img,dialog img').forEach(img=>{img.src='./'+(i+1)+'.png';img.alt='CityPulse Power BI report — '+titles[i]});
+ document.querySelectorAll('.cp-pages button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.page===i)))
+}
+document.querySelectorAll('.cp-pages').forEach(row=>titles.forEach((title,i)=>{
+ const b=document.createElement('button');b.textContent=title;b.dataset.page=i;b.onclick=()=>selectPage(i);row.append(b)
+}));
+selectPage(0);
+document.querySelectorAll('#expand,.preview').forEach(b=>b.onclick=()=>modal.showModal());
+document.querySelector('#close').onclick=()=>modal.close();
+</script></body></html>
