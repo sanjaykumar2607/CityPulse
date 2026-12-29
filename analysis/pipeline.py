@@ -3,10 +3,11 @@ from pathlib import Path
 import argparse,csv,datetime as dt,io,json,sqlite3,urllib.request,urllib.parse,os
 root=Path(__file__).resolve().parent
 os.chdir(root)
+Path('../Results').mkdir(exist_ok=True)
 p=argparse.ArgumentParser()
 p.add_argument('--month',help='fetch a completed month YYYY-MM from NYC Open Data')
 args=p.parse_args()
-src=Path('data/requests.csv')
+src=Path('../Data/requests.csv')
 src.parent.mkdir(exist_ok=True)
 if args.month:
     start=dt.date.fromisoformat(args.month+'-01')
@@ -36,7 +37,7 @@ db.executescript(Path('analysis.sql').read_text())
 def export(view,order):
     cur=db.execute(f'SELECT * FROM {view} ORDER BY {order}')
     records=cur.fetchall()
-    with open('data/'+view+'.csv','w',newline='',encoding='utf8') as f:
+    with open('../Results/'+view+'.csv','w',newline='',encoding='utf8') as f:
         writer=csv.writer(f)
         writer.writerow([col[0] for col in cur.description])
         writer.writerows(records)
@@ -51,7 +52,7 @@ assert db.execute('SELECT sum(requests),sum(within7) FROM performance').fetchone
 print(month,'total, within 7 days, valid elapsed, reversed, closed without valid elapsed:',stats)
 for group in ('borough','issue','borough,issue'):
     print(db.execute(f'SELECT {group},count(*),sum(1-timely),round(avg(timely)*100,1) FROM tickets GROUP BY {group} ORDER BY sum(1-timely) DESC LIMIT 6').fetchall())
-with sqlite3.connect('data/citypulse.sqlite') as out: db.backup(out)
+with sqlite3.connect('../Results/citypulse.sqlite') as out: db.backup(out)
 payload=json.dumps(daily,separators=(',',':')).replace('<',r'\u003c')
-Path('index.html').write_text(Path('view.html').read_text(encoding='utf8').replace('__DATA__',payload),encoding='utf8')
+Path('../Results/index.html').write_text(Path('view.html').read_text(encoding='utf8').replace('__DATA__',payload),encoding='utf8')
 if args.month: src.write_text(raw,encoding='utf8')

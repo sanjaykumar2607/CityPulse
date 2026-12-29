@@ -1,7 +1,8 @@
 **/.pbi/
-.env
-Source/data/*.sqlite
-Source/data/daily.csv
-Source/data/performance.csv
-Source/index.html
+.env*
+.venv/
+Results/
+Source/
 __pycache__/
+.DS_Store
+Thumbs.db
