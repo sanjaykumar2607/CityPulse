@@ -1,8 +1,0 @@
-**/.pbi/
-.env*
-.venv/
-Results/
-Source/
-__pycache__/
-.DS_Store
-Thumbs.db
