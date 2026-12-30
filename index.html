@@ -3,61 +3,58 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070e1b">
 <title>Cybersecurity | Sanjay Kumar Tummala</title>
-<meta name="description" content="I practise defensive monitoring in lab environments, from interpreting address resolution traffic to reviewing Windows process events.">
-<link rel="stylesheet" href="portfolio.css">
-
+<meta name="description" content="Explore Sanjay Kumar Tummala’s defensive security projects, network packet captures, Windows monitoring labs, training and cybercrime awareness work.">
+<link rel="canonical" href="https://sanjaykumar2607.github.io/CyberSecurity/">
+<meta property="og:image" content="https://sanjaykumar2607.github.io/CyberSecurity/assets/shield.webp">
+<link rel="icon" href="assets/mark.svg">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/manrope.woff2" crossorigin>
+<link rel="stylesheet" href="portfolio.css?v=2">
+<script defer src="content.js"></script>
+<script defer src="portfolio.js"></script>
 </head>
-<body>
-<header><a class="brand" href="https://sanjaykumar2607.github.io/">SKT / Portfolio</a>
-<nav aria-label="Portfolio"><a href="https://sanjaykumar2607.github.io/">Overview</a>
-<a href="https://sanjaykumar2607.github.io/networkportfolio/">Networking</a>
-<a href="https://sanjaykumar2607.github.io/DataScience/">Data Science</a>
-<a aria-current="page" href="https://sanjaykumar2607.github.io/CyberSecurity/">Cybersecurity</a></nav></header>
+<body id="top">
+<a class="skip" href="#practice">Skip to projects and labs</a>
+<header><div class="wrap bar">
+<a class="brand" href="#top"><img src="assets/mark.svg" alt="" width="32" height="36"><span>Sanjay Kumar Tummala</span></a>
+<nav id="menu" aria-label="Portfolio">
+<a href="#practice">Projects &amp; labs</a><a href="#community">Experience</a><a href="#contact">Contact</a>
+</nav>
+<a class="home" href="https://sanjaykumar2607.github.io/"><span>Main portfolio</span><b>Home</b> ↗</a>
+<button id="toggle" aria-expanded="false" aria-label="Toggle navigation" aria-controls="menu">☰</button>
+</div></header>
 <main>
-<div class="hero"><section>
-<div><small>Wireshark · Sysmon · Splunk</small>
-<h1>Cybersecurity</h1>
-<p>I practise defensive monitoring in lab environments, from interpreting address resolution traffic to reviewing Windows process events.</p>
-<div class="links"><a class="button" href="#practice">Explore labs →</a><a href="https://drive.google.com/file/d/1HjS7RgU5bsmbgRA_WjlezK-vCQRtqi5F/view">Résumé</a><a href="https://github.com/sanjaykumar2607/CyberSecurity">GitHub</a></div></div>
-<figure><img src="https://sanjaykumar2607.github.io/networkportfolio/assets/images/security-projects/sp-02/security-workflow.svg" alt="Windows event monitoring workflow"><figcaption>Illustration of the monitoring workflow</figcaption></figure>
+<div class="hero"><section class="wrap intro">
+<div class="lead">
+<small>Defensive security portfolio</small>
+<h1>Cybersecurity<span>.</span></h1>
+<h2>Network &amp; endpoint monitoring</h2>
+<p id="bio">I’m Sanjay Kumar Tummala, a Computer Science graduate in Hyderabad. I practise defensive monitoring in network and Windows labs.</p>
+<div class="actions"><a href="#practice" class="button">Explore work <span aria-hidden="true">↓</span></a>
+<a id="resume" class="button secondary" href="https://drive.google.com/file/d/1HjS7RgU5bsmbgRA_WjlezK-vCQRtqi5F/view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H5v20h14V7l-5-5v5h5M9 12h6m-6 4h6"/></svg> Résumé</a></div>
+</div>
+<img class="art" src="assets/shield.webp" width="1402" height="1122" alt="" fetchpriority="high">
 </section></div>
-<section id="practice">
-<h2>Security labs</h2>
-<div class="grid">
-<article>
-<small>01 / Network traffic</small>
-<h3>DHCP and ARP</h3>
-<p>I reviewed a client lease exchange in Wireshark. DHCP shows how a client receives its address. ARP shows how it learns a local destination’s hardware address.</p>
-<div class="links"><a href="https://drive.google.com/file/d/1LZS4ephjSci1M9IrKTK-pa0a542yrAoA/view">Lab capture</a> <a href="https://sanjaykumar2607.github.io/networkportfolio/#labs">Lab exercises</a></div>
-</article>
-<article>
-<small>02 / Endpoint monitoring</small>
-<h3>Windows event review</h3>
-<p>I used Event Viewer, Sysmon and Splunk to examine process activity. My review starts with the time, host and user, then follows the parent and child processes.</p>
-<div class="links"><a href="https://sanjaykumar2607.github.io/networkportfolio/assets/images/security-projects/sp-02/security-workflow.svg">Workflow illustration</a> <a href="https://sanjaykumar2607.github.io/networkportfolio/#labs">Lab exercises</a></div>
-</article>
+<section id="practice" class="wrap section">
+<div class="heading"><h2>Projects &amp; labs</h2>
+<div id="filters" role="group" aria-label="Filter work" hidden>
+<button data-type="all" aria-pressed="true">All</button><button data-type="project" aria-pressed="false">Projects</button><button data-type="lab" aria-pressed="false">Labs</button>
+</div></div>
+<div role="status" class="sr" id="count"></div>
+<div class="grid" id="work">
+<a href="https://drive.google.com/file/d/1LZS4ephjSci1M9IrKTK-pa0a542yrAoA/view">DHCP and ARP lab screenshot ↗</a>
+<a href="https://sanjaykumar2607.github.io/networkportfolio/assets/images/security-projects/sp-02/security-workflow.svg">Windows workflow diagram ↗</a>
 </div>
 </section>
-<section id="community">
-<h2>Training &amp; community</h2>
-<div class="grid">
-<article>
-<small>Jan – Feb 2026</small>
-<h3>Cybercrime awareness</h3>
-<p>As a volunteer with WingCode Partner / CyberHelps, I supported awareness sessions and helped explain reporting procedures. Individual case information stays private.</p>
-<div class="links"></div>
-</article>
-<article>
-<small>Coursework</small>
-<h3>Security foundations</h3>
-<p>My training includes Introduction to Cybersecurity, SOC Analyst Strong Foundations and Linux fundamentals.</p>
-<div class="links"><a href="https://sanjaykumar2607.github.io/networkportfolio/#courses">Training &amp; credentials</a></div>
-</article>
-</div>
-</section>
+<div class="band"><section id="community" class="wrap section">
+<small>Background</small><h2>Experience &amp; training</h2>
+<div class="grid"><div id="experience"></div><div id="courses"></div></div>
+</section></div>
 </main>
-<footer><strong>Sanjay Kumar Tummala · Hyderabad, India</strong>
-<div class="links"><a href="mailto:sanjaykumartummala@gmail.com">Email Sanjay</a><a href="https://www.linkedin.com/in/sanjaykumarcs/">LinkedIn</a><a href="https://drive.google.com/file/d/1HjS7RgU5bsmbgRA_WjlezK-vCQRtqi5F/view">Résumé</a></div></footer>
-</body></html>
-
+<footer id="contact" class="wrap section"><small>Contact</small>
+<h2>Get in touch</h2>
+<div class="actions" id="links"><a href="mailto:sanjaykumartummala@gmail.com">Email Sanjay</a></div>
+</footer>
+</body>
+</html>
